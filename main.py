@@ -2,24 +2,33 @@ import argparse
 import json
 from datetime import datetime, timezone
 
-from etl import bronze, extract
+from etl import bronze, extract, transform
 from utils.config import CHANNELS_FILE
 from utils.logger import get_logger
 
 log = get_logger("main")
 
+SILVER_FILES = ["silver_channels.sql", "silver_videos.sql"]
+
 
 def parse_args():
     p = argparse.ArgumentParser(description="YouTube VN artists pipeline")
     p.add_argument("--limit-channels", type=int, default=None,
-                   help="Chi xu ly N kenh dau tien (test, tiet kiem quota)")
+                   help="Only process the first N channels (testing, saves API quota)")
     p.add_argument("--dry-run", action="store_true",
-                   help="Extract va dung DataFrame, khong upload GCS, khong load BigQuery")
+                   help="Extract and build DataFrames only; no GCS upload, no BigQuery load")
+    p.add_argument("--transform-only", action="store_true",
+                   help="Only run the Silver SQL on existing Bronze data; no API calls")
     return p.parse_args()
 
 
 def main():
     args = parse_args()
+
+    if args.transform_only:
+        transform.run_sql_files(SILVER_FILES)
+        return
+
     ingested_at = datetime.now(timezone.utc)
     run_date = ingested_at.date()
 
@@ -52,6 +61,9 @@ def main():
             continue
         uri = bronze.upload_parquet(df, entity, run_date, ingested_at)
         bronze.load_to_bigquery(uri, table)
+
+    if not args.dry_run:
+        transform.run_sql_files(SILVER_FILES)
 
     log.info("done%s", " (dry-run, nothing written)" if args.dry_run else "")
 

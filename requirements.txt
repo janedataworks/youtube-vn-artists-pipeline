@@ -11,3 +11,6 @@ pandas==2.3.3
 
 # Environment variables (.env)
 python-dotenv==1.2.2
+
+# Cloud Storage (Bronze parquet)
+google-cloud-storage ==3.17.1
