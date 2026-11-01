@@ -9,6 +9,13 @@ from utils.logger import get_logger
 log = get_logger("main")
 
 SILVER_FILES = ["silver_channels.sql", "silver_videos.sql"]
+GOLD_FILES = ["gold_channel_snapshots.sql", "gold_video_snapshots.sql"]
+
+
+def run_transforms():
+    transform.run_sql_files(SILVER_FILES)
+    transform.load_dim_artists()
+    transform.run_sql_files(GOLD_FILES)
 
 
 def parse_args():
@@ -18,7 +25,7 @@ def parse_args():
     p.add_argument("--dry-run", action="store_true",
                    help="Extract and build DataFrames only; no GCS upload, no BigQuery load")
     p.add_argument("--transform-only", action="store_true",
-                   help="Only run the Silver SQL on existing Bronze data; no API calls")
+                   help="Only run the Silver and Gold transforms on existing Bronze data; no API calls")
     return p.parse_args()
 
 
@@ -26,7 +33,7 @@ def main():
     args = parse_args()
 
     if args.transform_only:
-        transform.run_sql_files(SILVER_FILES)
+        run_transforms()
         return
 
     ingested_at = datetime.now(timezone.utc)
@@ -63,7 +70,7 @@ def main():
         bronze.load_to_bigquery(uri, table)
 
     if not args.dry_run:
-        transform.run_sql_files(SILVER_FILES)
+        run_transforms()
 
     log.info("done%s", " (dry-run, nothing written)" if args.dry_run else "")
 
