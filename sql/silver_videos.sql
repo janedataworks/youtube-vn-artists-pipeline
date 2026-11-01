@@ -15,8 +15,10 @@ SELECT
   like_count IS NULL AS likes_hidden,
   SAFE_CAST(comment_count AS INT64) AS comment_count,
   run_date,
+  DIV(EXTRACT(HOUR FROM ingested_at), 12) AS run_slot,
   ingested_at
 FROM `yt-vn-artists-pipeline.bronze.videos_raw`
 QUALIFY ROW_NUMBER() OVER (
-  PARTITION BY video_id, run_date ORDER BY ingested_at DESC
+  PARTITION BY video_id, run_date, DIV(EXTRACT(HOUR FROM ingested_at), 12)
+  ORDER BY ingested_at DESC
 ) = 1;

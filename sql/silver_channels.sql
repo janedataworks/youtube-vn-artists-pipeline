@@ -12,8 +12,10 @@ SELECT
   SAFE_CAST(video_count AS INT64) AS video_count,
   uploads_playlist_id,
   run_date,
+  DIV(EXTRACT(HOUR FROM ingested_at), 12) AS run_slot,
   ingested_at
 FROM `yt-vn-artists-pipeline.bronze.channels_raw`
 QUALIFY ROW_NUMBER() OVER (
-  PARTITION BY channel_id, run_date ORDER BY ingested_at DESC
+  PARTITION BY channel_id, run_date, DIV(EXTRACT(HOUR FROM ingested_at), 12)
+  ORDER BY ingested_at DESC
 ) = 1;
