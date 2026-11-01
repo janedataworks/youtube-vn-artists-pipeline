@@ -222,3 +222,6 @@ __marimo__/
 # Secrets / credentials
 *.json
 !channels.json
+
+scratch/
+*.ipynb
