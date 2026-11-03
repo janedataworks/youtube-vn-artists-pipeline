@@ -10,7 +10,13 @@ log = get_logger("main")
 
 SILVER_CLEAN_FILES = ["silver_channels.sql", "silver_videos.sql"]
 SILVER_MODEL_FILES = ["silver_channel_snapshots.sql", "silver_video_snapshots.sql"]
-GOLD_FILES = ["gold_artist_daily.sql"]
+GOLD_FILES = [
+    "gold_artist_daily.sql",
+    "gold_catalog_vs_new.sql",
+    "gold_momentum_by_video.sql",
+    "gold_daily_shape.sql",
+    "gold_top_video_per_run.sql",
+]
 
 
 def run_transforms():
