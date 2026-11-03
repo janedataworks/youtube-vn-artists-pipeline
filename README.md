@@ -4,7 +4,7 @@ Scheduled pipeline that tracks YouTube channel and video statistics for 10 top V
 
 ## Project context
 
-**Scenario** : A Vietnamese music marketing team wants to understand how a roster of artists performs on YouTube. Chart rankings tell them who is on top this week, but not why. They cannot tell whether an artist's audience comes from new releases or from songs released years ago, and chart data is too coarse to decide when to release or promote.
+A Vietnamese music marketing team wants to understand how a roster of artists performs on YouTube. Chart rankings tell them who is on top this week, but not why. They cannot tell whether an artist's audience comes from new releases or from songs released years ago, and chart data is too coarse to decide when to release or promote.
 
 
 ## Data Architecture
