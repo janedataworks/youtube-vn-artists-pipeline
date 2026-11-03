@@ -1,56 +1,100 @@
 # YouTube VN Artists Pipeline
 
-Daily YouTube statistics for the top 10 Vietnamese artists, collected by a
-scheduled pipeline on Google Cloud and modeled in BigQuery with a Medallion
-architecture (Bronze, Silver, Gold).
+Scheduled pipeline that tracks YouTube channel and video statistics for 10 top Vietnamese artists, three times a day. Data lands in BigQuery and is modeled with a Medallion architecture (Bronze, Silver, Gold) using ELT: Python extracts and loads raw data, and all transformations run as SQL inside BigQuery.
 
-## Architecture
+## Project context
 
-    YouTube Data API v3
-            |
-        Python (extract)
-            |
-      Parquet in GCS  ->  BigQuery bronze   (raw, append-only)
-                                |
-                          SQL transforms
-                                |
-                        BigQuery silver     (typed, deduplicated)
-                                |
-                        BigQuery gold       (dashboard-ready)
+**Scenario** : A Vietnamese music marketing team wants to understand how a roster of artists performs on YouTube. Chart rankings tell them who is on top this week, but not why. They cannot tell whether an artist's audience comes from new releases or from songs released years ago, and chart data is too coarse to decide when to release or promote.
 
-Runs on a Compute Engine VM (e2-small, europe-west4) via cron, twice a day.
+
+## Data Architecture
+
+
+    1. DATA ACQUISITION
+       YouTube Data API v3
+                |
+       Python (extract), 3 runs a day on a VM
+                |
+                v
+    2. DATA ENGINEERING
+       Parquet files in Cloud Storage --> BigQuery bronze   raw, append-only
+                                                |
+                                      SQL (run inside BigQuery)
+                                                |
+                                                v
+    3. DATA MODELING
+                                           BigQuery silver   typed, deduplicated, modeled
+                                                |
+                                                v
+                                           BigQuery gold     marts for BI questions
+                                                |
+                                                v
+    4. ANALYSIS AND STORYTELLING
+       Power BI Dashboards and a data story, read from gold only
+
 
 ## Data layers
 
-- **Bronze**: API responses as returned, all columns kept as strings, plus
-  `run_date` and `ingested_at`. Every run appends; nothing is overwritten.
-- **Silver**: typed columns, ISO durations converted to seconds, one row per
-  entity per run slot (morning or evening). Hidden likes stay NULL and are
-  flagged in `likes_hidden`, not turned into zero.
-- **Gold**: `dim_artists`, `channel_snapshots` and `video_snapshots` with
-  change since the previous snapshot and hours since publication.
+**Bronze** keeps API responses as returned: every column is a string, plus `run_date` and `ingested_at`. Each run appends new rows and nothing is overwritten, so reruns create duplicates by design. The raw Parquet files are also kept in Cloud Storage.
 
-## Artist selection
+**Silver** turns Bronze into typed, deduplicated tables and a small star schema.
 
-Source: YouTube Charts, Top Artists Vietnam, weekly views, captured on
-2026-11-01. Taken from the top down; excluded rank 1 (a TV show, not an
-artist) and rank 11 (BIGBANG, not Vietnamese). Channel IDs were found through
-the API and verified by hand; CONGB's channel was confirmed manually because
-the name matches other channels.
+| Table | Content |
+|---|---|
+| `channels`, `videos` | Typed and deduplicated: one row per entity per run slot. Hidden likes stay NULL and are flagged in `likes_hidden`. ISO durations are converted to seconds. |
+| `dim_artists` | Artist name, channel ID and chart order, loaded from `channels.json`. |
+| `channel_snapshots`, `video_snapshots` | Joined with `dim_artists`, with change since the previous run and hours since publication. |
+
+**Gold** has one mart per business question.
+
+| Mart | Grain | Question |
+|---|---|---|
+| `artist_daily` | artist x day | Who gained the most views each day? |
+| `catalog_vs_new` | artist x day | Do views come from the old catalog or from new releases? |
+| `momentum_by_video` | video x day | Which videos are accelerating? |
+| `daily_shape` | artist x run | At what time of day do views grow fastest? |
+| `top_video_per_run` | artist x run | Which videos gained the most in each run, and how old are they? |
+
+## Definitions
+
+- A video is **new** if it was published after the first pipeline snapshot, otherwise it belongs to the **catalog**. The cutoff is read from the data, not hardcoded.
+- A new video starts at zero views, so its first-day gain is its current view count.
+- All timestamps and `run_date` are UTC. `run_slot` is `DIV(hour, 8)` of the run time: 0 = 00:00 UTC, 1 = 08:00 UTC, 2 = 16:00 UTC.
 
 ## Schedule
 
-Cron at 07:00 and 23:00 Vietnam time (VM timezone Asia/Ho_Chi_Minh), for about
-20 days from 2026-11-02. Timestamps in the data are UTC.
+Cron on the VM (timezone Asia/Ho_Chi_Minh):
+
+| Run | Vietnam time | UTC | run_slot |
+|---|---|---|---|
+| Morning | 07:00 | 00:00 | 0 |
+| Midday | 15:00 | 08:00 | 1 |
+| Night | 23:00 | 16:00 | 2 |
+
+Morning and night are the course requirement. The midday run was added to compare view growth across three equal 8-hour windows. Collection runs for about 20 days from 2026-11-02, then the VM is stopped.
+
+## Artist selection
+
+Source: YouTube Charts, Top Artists Vietnam (weekly views), captured on 2026-11-01. Artists are taken from the top down, skipping entries that are not Vietnamese artists: rank 1 (a TV show) and rank 11 (BIGBANG). Rank 12 was taken instead. Channel IDs were found through the API and checked by hand. The CONGB and DONAL channels were confirmed manually because their names match other channels. Channel titles on YouTube differ from chart names, which is why `dim_artists` exists.
 
 ## Run locally
 
     python -m venv .venv && source .venv/bin/activate
     pip install -r requirements.txt
+    gcloud auth application-default login
     # .env must contain YOUTUBE_API_KEY=...
-    python main.py --dry-run --limit-channels 1   # no writes
-    python main.py --transform-only               # rebuild silver and gold
+
+    python main.py --dry-run --limit-channels 1   # extract only, writes nothing
+    python main.py --transform-only               # rebuild Silver and Gold from Bronze
+    python main.py                                # full run
+
+## Limitations
+
+- `view_count` is cumulative. Time-of-day analysis uses differences between snapshots, so it measures views gained between runs, not real traffic by hour.
+- YouTube rounds subscriber counts and updates view counts of small channels with a delay.
+- Only each artist's official channel is tracked. Releases on label channels are not counted.
+- The uploads playlist includes teasers, lyric videos and live clips, not only official music videos.
 
 ## Findings
 
-(to be added after the dashboard)
+To be added after the dashboard.
