@@ -8,13 +8,15 @@ from utils.logger import get_logger
 
 log = get_logger("main")
 
-SILVER_FILES = ["silver_channels.sql", "silver_videos.sql"]
-GOLD_FILES = ["gold_channel_snapshots.sql", "gold_video_snapshots.sql"]
+SILVER_CLEAN_FILES = ["silver_channels.sql", "silver_videos.sql"]
+SILVER_MODEL_FILES = ["silver_channel_snapshots.sql", "silver_video_snapshots.sql"]
+GOLD_FILES = ["gold_artist_daily.sql"]
 
 
 def run_transforms():
-    transform.run_sql_files(SILVER_FILES)
+    transform.run_sql_files(SILVER_CLEAN_FILES)
     transform.load_dim_artists()
+    transform.run_sql_files(SILVER_MODEL_FILES)
     transform.run_sql_files(GOLD_FILES)
 
 

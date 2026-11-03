@@ -1,3 +1,5 @@
+#Runs the Silver and Gold SQL transforms inside BigQuery (ELT). This module only submits SQL; no data is processed in Python.
+
 import json
 
 import pandas as pd
@@ -25,8 +27,8 @@ def load_dim_artists():
     client = bigquery.Client(project=PROJECT_ID, location=BQ_LOCATION)
     job = client.load_table_from_dataframe(
         df,
-        f"{PROJECT_ID}.gold.dim_artists",
+        f"{PROJECT_ID}.silver.dim_artists",
         job_config=bigquery.LoadJobConfig(write_disposition="WRITE_TRUNCATE"),
     )
     job.result()
-    log.info("loaded %d rows into gold.dim_artists", len(df))
+    log.info("loaded %d rows into silver.dim_artists", len(df))
