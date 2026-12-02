@@ -116,4 +116,4 @@ Source: YouTube Charts, Top Artists Vietnam (weekly views), captured on 2026-11-
 - **Track every channel an artist releases on.** Add label, distributor and auto-generated Topic channels to `channels.json`, so artists who release through a label are not undercounted.
 - **Add causes, not only views.** With access from the artists or labels, pull YouTube Analytics (traffic sources, watch time, audience retention) and join campaign dates and ad spend, so the dashboard can explain why views grew.
 - **Make runs reliable.** Move the VM cron to a managed scheduler, alert on failed or late runs, and add data quality checks on Silver and Gold (missing runs, negative gains, duplicate snapshots).
-- **Add other platforms.** Spotify, TikTok and Apple Music data would show whether YouTube growth matches growth elsewhere.
+- **Add other platforms.** Spotify and TikTok data would show whether YouTube growth matches growth elsewhere.
