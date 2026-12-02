@@ -106,7 +106,7 @@ Source: YouTube Charts, Top Artists Vietnam (weekly views), captured on 2026-11-
 
 ## Limitations
 
-- **Daily gains come from snapshots, not live counts.** `view_count` is cumulative, so each day's gain is the difference between the 23:00 (Vietnam time) snapshots of two days. All 21 days have that snapshot, so every day covers exactly 24 hours. One midday run is missing (03 Nov) and YouTube recounts created a few small negative gains (−584 views in total, against about 107.6 million gained); neither changes any figure on the dashboard. A single day can still be slightly off if YouTube updates a count late.
+- **Daily gains come from snapshots, not live counts.** Each day's gain is the difference between two 23:00 (Vietnam time) snapshots, so every day covers 24 hours. One missed midday run (03 Nov) and a few small negative recounts (−584 views in total) are too small to change any figure shown. A single day can be slightly off if YouTube updates a count late.
 - **21 days is a short window.** Songs released just before 03 Nov count as catalog, and the momentum figure (last 7 days vs first 7) can swing on a single release or event.
 - **Official channels only.** Views on label, distributor or fan channels are not counted, so artists who release mainly through a label look smaller than they are.
 - **Views only, no causes.** The data has no traffic sources, ad spend or watch time, so the dashboard shows where growth happened, not why. The A&R next steps are suggestions from view patterns, not tested results.
