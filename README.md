@@ -111,6 +111,4 @@ Source: YouTube Charts, Top Artists Vietnam (weekly views), captured on 2026-11-
 - Only each artist's official channel is tracked. Releases on label channels are not counted.
 - The uploads playlist includes teasers, lyric videos and live clips, not only official music videos.
 
-## Findings
 
-To be added after the dashboard.
