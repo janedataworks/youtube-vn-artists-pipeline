@@ -113,9 +113,7 @@ Source: YouTube Charts, Top Artists Vietnam (weekly views), captured on 2026-11-
 
 ## Recommendations
 
-- **Collect for longer.** Run the pipeline for 60–90 days so release cycles, spikes and steady catalog growth can be told apart, and momentum is measured over more than one week.
 - **Track every channel an artist releases on.** Add label, distributor and auto-generated Topic channels to `channels.json`, so artists who release through a label are not undercounted.
 - **Add causes, not only views.** With access from the artists or labels, pull YouTube Analytics (traffic sources, watch time, audience retention) and join campaign dates and ad spend, so the dashboard can explain why views grew.
 - **Make runs reliable.** Move the VM cron to a managed scheduler, alert on failed or late runs, and add data quality checks on Silver and Gold (missing runs, negative gains, duplicate snapshots).
-- **Refresh the dashboard automatically.** Export Gold and rebuild `docs/index.html` on a schedule (for example with GitHub Actions), so the live page stays current without manual steps.
 - **Add other platforms.** Spotify, TikTok and Apple Music data would show whether YouTube growth matches growth elsewhere.
