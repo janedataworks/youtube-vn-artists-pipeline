@@ -14,7 +14,13 @@ A dashboard HTML page built from the Gold marts for 03–23 Nov 2026. It has thr
 
 ## Project context
 
-A Vietnamese music marketing team wants to understand how a roster of artists performs on YouTube. Chart rankings tell them who is on top this week, but not why. They cannot tell whether an artist's audience comes from new releases or from songs released years ago, and chart data is too coarse to decide when to release or promote.
+A Vietnamese music marketing team promotes a roster of artists on YouTube. Weekly chart rankings show who is on top, but not why, so they do not help with three decisions the team has to make:
+
+- **Which artists to prioritise:** who gains the most views day after day, and whether the lead holds or is a one-day spike.
+- **Where to spend the promotion budget:** whether an artist's growth comes from new releases or from older songs in the catalog.
+- **What to push next for each artist:** how much of their views depend on one or two videos, and whether momentum is rising or fading.
+
+The pipeline collects view counts three times a day for 21 days (03–23 Nov 2026). The dashboard answers each question on its own view: Leaderboard, View sources and Artist profile.
 
 
 ## Data Architecture
