@@ -118,5 +118,4 @@ Source: YouTube Charts, Top Artists Vietnam (weekly views), captured on 2026-11-
 - **Add causes, not only views.** With access from the artists or labels, pull YouTube Analytics (traffic sources, watch time, audience retention) and join campaign dates and ad spend, so the dashboard can explain why views grew.
 - **Make runs reliable.** Move the VM cron to a managed scheduler, alert on failed or late runs, and add data quality checks on Silver and Gold (missing runs, negative gains, duplicate snapshots).
 - **Refresh the dashboard automatically.** Export Gold and rebuild `docs/index.html` on a schedule (for example with GitHub Actions), so the live page stays current without manual steps.
-- **Test the A&R next steps.** Record which suggestions the team acts on and compare views before and after, to learn which actions actually move an artist's numbers.
 - **Add other platforms.** Spotify, TikTok and Apple Music data would show whether YouTube growth matches growth elsewhere.
