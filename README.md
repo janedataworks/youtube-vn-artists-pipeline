@@ -2,6 +2,16 @@
 
 Scheduled pipeline that tracks YouTube channel and video statistics for 10 top Vietnamese artists, three times a day. Data lands in BigQuery and is modeled with a Medallion architecture (Bronze, Silver, Gold) using ELT: Python extracts and loads raw data, and all transformations run as SQL inside BigQuery.
 
+**Live dashboard:** https://janedataworks.github.io/youtube-vn-artists-pipeline/
+
+## Dashboard
+
+A single static HTML page ([`docs/index.html`](docs/index.html)) built from the Gold marts for 03–23 Nov 2026, with the data and artist photos embedded. It has three views:
+
+- **Leaderboard**: who gained the most views over the 21 days and who led each day.
+- **View sources**: how views split between new releases and the older catalog.
+- **Artist profile**: one artist at a time, with daily views, the videos that drive them and an A&R diagnosis.
+
 ## Project context
 
 A Vietnamese music marketing team wants to understand how a roster of artists performs on YouTube. Chart rankings tell them who is on top this week, but not why. They cannot tell whether an artist's audience comes from new releases or from songs released years ago, and chart data is too coarse to decide when to release or promote.
@@ -30,7 +40,7 @@ A Vietnamese music marketing team wants to understand how a roster of artists pe
                                                 |
                                                 v
     4. ANALYSIS AND STORYTELLING
-       Power BI Dashboards and a data story, read from gold only
+       Static HTML dashboard (GitHub Pages), read from gold only
 
 
 ## Data layers
