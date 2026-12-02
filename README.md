@@ -107,10 +107,16 @@ Source: YouTube Charts, Top Artists Vietnam (weekly views), captured on 2026-11-
 ## Limitations
 
 - **Daily gains are estimates.** `view_count` is cumulative, so every gain on the dashboard is the difference between two snapshots. A late or missed run moves views into the next day, and YouTube updates the counts of smaller channels with a delay.
-- **A new release's first day can be larger than one day.** A new video starts at zero, so its first gain is its whole view count at the first snapshot after release.
 - **21 days is a short window.** Songs released just before 03 Nov count as catalog, and the momentum figure (last 7 days vs first 7) can swing on a single release or event.
 - **Official channels only.** Views on label, distributor or fan channels are not counted, so artists who release mainly through a label look smaller than they are.
-- **Not every upload is a music video.** Teasers, shorts, lyric videos and live clips are tracked too. Their format labels were assigned by an LLM from title and duration and can be wrong when a title is unclear.
 - **Views only, no causes.** The data has no traffic sources, ad spend or watch time, so the dashboard shows where growth happened, not why. The A&R next steps are suggestions from view patterns, not tested results.
 
+## Recommendations
 
+- **Collect for longer.** Run the pipeline for 60–90 days so release cycles, spikes and steady catalog growth can be told apart, and momentum is measured over more than one week.
+- **Track every channel an artist releases on.** Add label, distributor and auto-generated Topic channels to `channels.json`, so artists who release through a label are not undercounted.
+- **Add causes, not only views.** With access from the artists or labels, pull YouTube Analytics (traffic sources, watch time, audience retention) and join campaign dates and ad spend, so the dashboard can explain why views grew.
+- **Make runs reliable.** Move the VM cron to a managed scheduler, alert on failed or late runs, and add data quality checks on Silver and Gold (missing runs, negative gains, duplicate snapshots).
+- **Refresh the dashboard automatically.** Export Gold and rebuild `docs/index.html` on a schedule (for example with GitHub Actions), so the live page stays current without manual steps.
+- **Test the A&R next steps.** Record which suggestions the team acts on and compare views before and after, to learn which actions actually move an artist's numbers.
+- **Add other platforms.** Spotify, TikTok and Apple Music data would show whether YouTube growth matches growth elsewhere.
