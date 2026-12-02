@@ -6,7 +6,7 @@ Scheduled pipeline that tracks YouTube channel and video statistics for 10 top V
 
 ## Dashboard
 
-A single static HTML page ([`docs/index.html`](docs/index.html)) built from the Gold marts for 03–23 Nov 2026, with the data and artist photos embedded. It has three views:
+A dashboard HTML page built from the Gold marts for 03–23 Nov 2026. It has three views:
 
 - **Leaderboard**: who gained the most views over the 21 days and who led each day.
 - **View sources**: how views split between new releases and the older catalog.
